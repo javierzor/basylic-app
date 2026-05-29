@@ -282,25 +282,35 @@ ion-content {
 
 
 
-
-
-
-
-
-
 /* =====================================================
-   CONTACT PAGE
+   CONTACT PAGE 2026
 ===================================================== */
 
 #contact-page ion-content {
 
   --background:
+    #061321;
+
+  position: relative;
+}
+
+/* =====================================================
+   GLOBAL DARK OVERLAY
+===================================================== */
+
+#contact-page {
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(26, 54, 93, 0.45),
+      transparent 38%
+    ),
     linear-gradient(
       180deg,
-      #07192d 0%,
-      #0d223d 20%,
-      #f5f7fb 20%,
-      #f5f7fb 100%
+      #061321 0%,
+      #081b2f 40%,
+      #0b1f36 100%
     );
 }
 
@@ -311,20 +321,25 @@ ion-content {
 .contact-toolbar {
 
   --background:
-    rgba(5, 18, 34, 0.9);
+    rgba(5, 16, 29, 0.72);
 
   --border-color:
     transparent;
 
   backdrop-filter:
-    blur(14px);
+    blur(18px);
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.05);
 }
 
 .contact-toolbar ion-title {
 
-  color: white;
+  color: #f5f7fb;
 
   font-weight: 800;
+
+  letter-spacing: .4px;
 }
 
 /* =====================================================
@@ -335,9 +350,7 @@ ion-content {
 
   position: relative;
 
-  width: 100%;
-
-  height: 520px;
+  min-height: 620px;
 
   overflow: hidden;
 
@@ -348,7 +361,14 @@ ion-content {
   justify-content: center;
 
   text-align: center;
+
+  padding:
+    120px 22px 90px;
 }
+
+/* =========================
+   HERO BG
+========================= */
 
 .hero-bg {
 
@@ -361,7 +381,19 @@ ion-content {
   height: 100%;
 
   object-fit: cover;
+
+  opacity: .18;
+
+  transform: scale(1.08);
+
+  filter:
+    blur(2px)
+    saturate(1.1);
 }
+
+/* =========================
+   OVERLAY
+========================= */
 
 .hero-overlay {
 
@@ -372,12 +404,44 @@ ion-content {
   background:
     linear-gradient(
       180deg,
-      rgba(2, 11, 24, 0.55),
-      rgba(2, 11, 24, 0.82)
+      rgba(3, 10, 20, 0.78),
+      rgba(3, 10, 20, 0.92)
     );
 
   z-index: 1;
 }
+
+/* =========================
+   GOLD LIGHT EFFECT
+========================= */
+
+.contact-hero::before {
+
+  content: '';
+
+  position: absolute;
+
+  width: 620px;
+
+  height: 620px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(216,177,93,.18),
+      transparent 70%
+    );
+
+  top: -260px;
+
+  z-index: 1;
+}
+
+/* =====================================================
+   HERO CONTENT
+===================================================== */
 
 .hero-content {
 
@@ -385,61 +449,86 @@ ion-content {
 
   z-index: 2;
 
-  max-width: 850px;
-
-  padding: 20px;
+  max-width: 980px;
 }
+
+/* =====================================================
+   BADGE
+===================================================== */
 
 .hero-badge {
 
-  display: inline-block;
+  display: inline-flex;
 
-  background:
-    rgba(255,255,255,0.12);
+  align-items: center;
 
-  color: #d8b15d;
+  justify-content: center;
 
-  padding: 10px 18px;
+  padding: 12px 22px;
 
   border-radius: 999px;
 
-  font-size: 13px;
+  margin-bottom: 28px;
 
-  font-weight: 700;
+  background:
+    rgba(255,255,255,0.05);
 
-  letter-spacing: 1px;
+  border:
+    1px solid rgba(216,177,93,0.25);
 
-  margin-bottom: 22px;
+  color: #d8b15d;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
 
   backdrop-filter:
-    blur(12px);
+    blur(18px);
+
+  box-shadow:
+    0 0 40px rgba(216,177,93,.08);
 }
+
+/* =====================================================
+   HERO TITLE
+===================================================== */
 
 .hero-content h1 {
 
-  font-size: 54px;
+  font-size: 64px;
 
-  line-height: 1.1;
-
-  color: white;
+  line-height: 1.05;
 
   font-weight: 900;
 
-  margin-bottom: 22px;
+  color: white;
+
+  margin-bottom: 24px;
+
+  letter-spacing: -2px;
 }
+
+/* =====================================================
+   HERO TEXT
+===================================================== */
 
 .hero-content p {
 
-  color:
-    rgba(255,255,255,0.82);
-
-  font-size: 19px;
-
-  line-height: 1.7;
-
   max-width: 760px;
 
-  margin: auto auto 34px;
+  margin:
+    0 auto 40px;
+
+  color:
+    rgba(255,255,255,0.74);
+
+  font-size: 20px;
+
+  line-height: 1.8;
+
+  font-weight: 400;
 }
 
 /* =====================================================
@@ -452,69 +541,100 @@ ion-content {
 
   justify-content: center;
 
-  gap: 16px;
+  gap: 18px;
 
   flex-wrap: wrap;
 }
 
+/* =========================
+   WHATSAPP BUTTON
+========================= */
+
 .whatsapp-btn {
 
-  --background: #25d366;
+  --background:
+    linear-gradient(
+      135deg,
+      #1ebe5d,
+      #25d366
+    );
 
-  --border-radius: 18px;
+  --border-radius: 20px;
 
-  height: 56px;
+  height: 60px;
+
+  min-width: 230px;
 
   font-weight: 800;
 
-  min-width: 220px;
+  font-size: 16px;
+
+  box-shadow:
+    0 10px 30px rgba(37,211,102,.24);
 }
+
+/* =========================
+   CALL BUTTON
+========================= */
 
 .call-btn {
 
-  --color: white;
+  --background:
+    rgba(255,255,255,0.05);
+
+  --border-radius: 20px;
 
   --border-color:
-    rgba(255,255,255,0.35);
+    rgba(255,255,255,0.08);
 
-  --border-radius: 18px;
+  --color: white;
 
-  height: 56px;
+  height: 60px;
+
+  min-width: 230px;
 
   font-weight: 800;
 
-  min-width: 220px;
-
   backdrop-filter:
-    blur(12px);
+    blur(18px);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04);
 }
 
 /* =====================================================
-   SECTIONS
+   SECTION WRAPPER
 ===================================================== */
 
 .contact-section {
 
-  max-width: 1300px;
+  max-width: 1350px;
 
   margin: auto;
 
-  padding: 38px 20px;
-}
-
-.section-title {
-
-  font-size: 34px;
-
-  font-weight: 900;
-
-  color: #111827;
-
-  margin-bottom: 26px;
+  padding:
+    10px 20px 36px;
 }
 
 /* =====================================================
-   GRID
+   SECTION TITLE
+===================================================== */
+
+.section-title {
+
+  color: white;
+
+  font-size: 36px;
+
+  font-weight: 900;
+
+  margin-bottom: 26px;
+
+  letter-spacing: -.5px;
+}
+
+/* =====================================================
+   CONTACT GRID
 ===================================================== */
 
 .contact-grid {
@@ -522,9 +642,35 @@ ion-content {
   display: grid;
 
   grid-template-columns:
-    repeat(auto-fit, minmax(260px, 1fr));
+    repeat(auto-fit,minmax(280px,1fr));
 
   gap: 22px;
+}
+
+/* =====================================================
+   PREMIUM CARD
+===================================================== */
+
+.contact-card,
+.service-card,
+.review-card,
+.schedule-card {
+
+  background:
+    rgba(255,255,255,0.045);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  backdrop-filter:
+    blur(22px);
+
+  box-shadow:
+    0 10px 50px rgba(0,0,0,0.24);
+
+  border-radius: 30px;
+
+  color: white;
 }
 
 /* =====================================================
@@ -535,33 +681,32 @@ ion-content {
 
   margin: 0;
 
-  border-radius: 28px;
-
-  padding: 26px;
-
-  background: white;
-
-  box-shadow:
-    0 12px 40px rgba(0,0,0,0.07);
+  padding: 28px;
 
   transition:
-    transform .2s ease,
-    box-shadow .2s ease;
+    .25s ease;
 }
 
-.contact-card:active {
+.contact-card:hover {
 
   transform:
-    scale(.98);
+    translateY(-4px);
+
+  border-color:
+    rgba(216,177,93,.2);
 }
+
+/* =====================================================
+   ICONS
+===================================================== */
 
 .icon-box {
 
-  width: 66px;
+  width: 68px;
 
-  height: 66px;
+  height: 68px;
 
-  border-radius: 18px;
+  border-radius: 22px;
 
   display: flex;
 
@@ -570,78 +715,84 @@ ion-content {
   align-items: center;
 
   margin-bottom: 22px;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
 }
 
 .icon-box ion-icon {
 
-  font-size: 32px;
+  font-size: 30px;
 }
 
-.phone {
-
-  background:
-    rgba(37,211,102,.12);
+.phone ion-icon {
 
   color: #25d366;
 }
 
-.mail {
+.mail ion-icon {
 
-  background:
-    rgba(59,130,246,.12);
-
-  color: #2563eb;
+  color: #60a5fa;
 }
 
-.location {
+.location ion-icon {
 
-  background:
-    rgba(255,59,48,.12);
-
-  color: #ff3b30;
+  color: #f59e0b;
 }
+
+/* =====================================================
+   CARD TEXT
+===================================================== */
 
 .card-label {
 
-  font-size: 14px;
+  color:
+    rgba(255,255,255,0.55);
 
-  color: #6b7280;
+  font-size: 13px;
+
+  font-weight: 700;
 
   margin-bottom: 10px;
 
-  font-weight: 700;
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
 }
 
 .card-value {
 
-  color: #111827;
+  color: white;
+
+  text-decoration: none;
 
   font-size: 18px;
 
-  line-height: 1.6;
+  line-height: 1.7;
 
-  font-weight: 800;
-
-  text-decoration: none;
+  font-weight: 700;
 }
 
 .maps-link {
 
   margin-top: 18px;
 
-  display: flex;
+  display: inline-flex;
 
   align-items: center;
 
   gap: 8px;
 
-  color: #2563eb;
+  color: #d8b15d;
 
   font-weight: 700;
 }
 
 /* =====================================================
-   SERVICES
+   SERVICES GRID
 ===================================================== */
 
 .services-grid {
@@ -649,7 +800,7 @@ ion-content {
   display: grid;
 
   grid-template-columns:
-    repeat(auto-fit, minmax(250px, 1fr));
+    repeat(auto-fit,minmax(250px,1fr));
 
   gap: 22px;
 }
@@ -658,63 +809,46 @@ ion-content {
 
   margin: 0;
 
-  padding: 30px;
-
-  border-radius: 28px;
-
-  background: white;
-
-  box-shadow:
-    0 12px 40px rgba(0,0,0,0.06);
-
-  text-align: left;
+  padding: 32px;
 }
 
 .service-card ion-icon {
 
-  font-size: 42px;
+  font-size: 44px;
 
   color: #d8b15d;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .service-card h3 {
 
+  color: white;
+
   font-size: 24px;
 
   font-weight: 800;
-
-  color: #111827;
 
   margin-bottom: 14px;
 }
 
 .service-card p {
 
-  font-size: 16px;
+  color:
+    rgba(255,255,255,.62);
 
-  line-height: 1.7;
-
-  color: #6b7280;
+  line-height: 1.8;
 }
 
 /* =====================================================
-   HORARIOS
+   SCHEDULE
 ===================================================== */
 
 .schedule-card {
 
   margin: 0;
 
-  border-radius: 28px;
-
-  padding: 12px 24px;
-
-  background: white;
-
-  box-shadow:
-    0 12px 40px rgba(0,0,0,0.06);
+  padding: 10px 26px;
 }
 
 .schedule-row {
@@ -728,7 +862,7 @@ ion-content {
   padding: 22px 0;
 
   border-bottom:
-    1px solid #edf2f7;
+    1px solid rgba(255,255,255,0.05);
 }
 
 .schedule-row:last-child {
@@ -738,16 +872,17 @@ ion-content {
 
 .schedule-row span {
 
-  color: #6b7280;
+  color:
+    rgba(255,255,255,.65);
 
   font-weight: 700;
 }
 
 .schedule-row strong {
 
-  color: #111827;
+  color: white;
 
-  font-size: 18px;
+  font-size: 17px;
 }
 
 /* =====================================================
@@ -759,7 +894,7 @@ ion-content {
   display: grid;
 
   grid-template-columns:
-    repeat(auto-fit, minmax(280px, 1fr));
+    repeat(auto-fit,minmax(280px,1fr));
 
   gap: 22px;
 }
@@ -768,19 +903,12 @@ ion-content {
 
   margin: 0;
 
-  padding: 28px;
-
-  border-radius: 28px;
-
-  background: white;
-
-  box-shadow:
-    0 12px 40px rgba(0,0,0,0.06);
+  padding: 30px;
 }
 
 .review-stars {
 
-  color: #f59e0b;
+  color: #fbbf24;
 
   font-size: 20px;
 
@@ -789,16 +917,17 @@ ion-content {
 
 .review-card p {
 
-  color: #4b5563;
+  color:
+    rgba(255,255,255,.68);
 
   line-height: 1.9;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .review-card strong {
 
-  color: #111827;
+  color: white;
 }
 
 /* =====================================================
@@ -808,38 +937,40 @@ ion-content {
 .contact-footer {
 
   padding:
-    70px 20px 120px;
+    70px 20px 130px;
 
   text-align: center;
 }
 
 .footer-logo {
 
-  font-size: 42px;
+  font-size: 48px;
 
   font-weight: 900;
 
-  color: #0f172a;
+  letter-spacing: 10px;
 
-  letter-spacing: 6px;
+  color: #d8b15d;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .footer-text {
 
-  color: #6b7280;
+  color:
+    rgba(255,255,255,.58);
 
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .footer-copy {
 
-  color: #94a3b8;
+  color:
+    rgba(255,255,255,.35);
 
-  font-size: 14px;
+  font-size: 13px;
 }
 
 /* =====================================================
@@ -850,12 +981,12 @@ ion-content {
 
   .contact-hero {
 
-    height: 480px;
+    min-height: 560px;
   }
 
   .hero-content h1 {
 
-    font-size: 38px;
+    font-size: 42px;
   }
 
   .hero-content p {
@@ -877,19 +1008,24 @@ ion-content {
 
   .contact-hero {
 
-    height: 440px;
+    min-height: 520px;
+
+    padding:
+      110px 18px 70px;
   }
 
   .hero-content h1 {
 
-    font-size: 30px;
+    font-size: 32px;
+
+    line-height: 1.12;
   }
 
   .hero-content p {
 
     font-size: 15px;
 
-    line-height: 1.7;
+    line-height: 1.8;
   }
 
   .hero-buttons {
@@ -903,20 +1039,28 @@ ion-content {
     width: 100%;
   }
 
-  .section-title {
-
-    font-size: 24px;
-  }
-
   .contact-card,
   .service-card,
   .review-card {
 
-    border-radius: 22px;
+    border-radius: 24px;
   }
 
   .footer-logo {
 
-    font-size: 32px;
+    font-size: 34px;
+
+    letter-spacing: 6px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
