@@ -1,0 +1,612 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ion-text-center">
+    <ion-title color="secondary">
+      Basylic App
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+
+  <!-- <div id="container">
+    <strong>Ready to create an app?</strong>
+    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  </div> -->
+
+
+
+
+
+  <ion-tabs #tabs>
+    <ion-tab tab="home">
+      <div id="home-page" class="ion-page">
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Talleres</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
+          <div class="example-content">
+
+            <div class="bokunWidget"
+              data-src="https://widgets.bokun.io/online-sales/7fcb5603-3f6f-4448-919f-8b37eb6b19e4/product-list/108520">
+            </div>
+            <noscript>Please enable javascript in your browser to book</noscript>
+
+            <ion-button (click)="selectRadio()">Go to Radio</ion-button>
+          </div>
+        </ion-content>
+      </div>
+    </ion-tab>
+
+
+    <ion-tab tab="radio">
+
+      <div id="radio-page" class="ion-page">
+
+        <ion-header translucent="true">
+
+          <ion-toolbar>
+
+            <ion-title>
+              Contenido
+            </ion-title>
+
+          </ion-toolbar>
+
+        </ion-header>
+
+        <ion-content fullscreen="true">
+
+          <div class="posts-container">
+
+            <ion-card class="post-card" *ngFor="let item of posts" (click)="goTo(item.id)">
+
+              <div class="image-wrapper">
+
+                <img [src]="item.image" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                  (error)="item.image='assets/default.png'">
+
+              </div>
+
+              <div class="post-content">
+
+                <div class="post-date">
+
+                  {{ item.date | date:'dd/MM/yyyy' }}
+
+                </div>
+
+                <div class="post-title" [innerHTML]="item.title"></div>
+
+                <div class="post-excerpt" [innerHTML]="item.content"></div>
+
+              </div>
+
+            </ion-card>
+
+          </div>
+          <!-- PAGINACION -->
+
+          <div class="pagination-container">
+
+            <ion-button fill="solid" color="dark" class="pagination-btn" (click)="prevPage()"
+              [disabled]="page <= 1 || loading">
+
+              ← Anterior
+
+            </ion-button>
+
+            <div class="page-indicator">
+
+              Página {{ page }}
+
+            </div>
+
+            <ion-button fill="solid" color="primary" class="pagination-btn" (click)="nextPage()" [disabled]="loading">
+
+              Siguiente →
+
+            </ion-button>
+
+          </div>
+        </ion-content>
+
+      </div>
+
+    </ion-tab>
+
+
+
+
+    
+<!-- CONTACTO TAB -->
+<ion-tab tab="library">
+
+  <div id="contact-page" class="ion-page">
+
+    <!-- HEADER -->
+    <ion-header translucent="true">
+
+      <ion-toolbar class="contact-toolbar">
+
+        <ion-title>
+          Contactar
+        </ion-title>
+
+      </ion-toolbar>
+
+    </ion-header>
+
+    <!-- CONTENT -->
+    <ion-content fullscreen="true">
+
+      <!-- HERO -->
+      <div class="contact-hero">
+
+        <div class="hero-overlay"></div>
+
+        <img
+          src="assets/default.png"
+          class="hero-bg"
+        >
+
+        <div class="hero-content">
+
+          <div class="hero-badge">
+
+            BASYLIC EXPERIENCE
+
+          </div>
+
+          <h1>
+
+            Eventos gastronómicos,
+            talleres y experiencias
+            privadas en Barcelona
+
+          </h1>
+
+          <p>
+
+            Team Building, Chef Privado,
+            Catering y Cursos de Cocina
+            con atención premium.
+
+          </p>
+
+          <!-- BOTONES -->
+          <div class="hero-buttons">
+
+            <!-- WHATSAPP -->
+            <ion-button
+              expand="block"
+              class="whatsapp-btn"
+              href="https://wa.me/34722827787"
+              target="_blank"
+            >
+
+              <ion-icon
+                slot="start"
+                name="logo-whatsapp">
+              </ion-icon>
+
+              WhatsApp
+
+            </ion-button>
+
+            <!-- LLAMAR -->
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="call-btn"
+              href="tel:+34722827787"
+            >
+
+              <ion-icon
+                slot="start"
+                name="call-outline">
+              </ion-icon>
+
+              Llamar ahora
+
+            </ion-button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- INFO CARDS -->
+      <div class="contact-section">
+
+        <div class="section-title">
+
+          Información de contacto
+
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- TELEFONO -->
+          <ion-card class="contact-card">
+
+            <div class="icon-box phone">
+
+              <ion-icon
+                name="call-outline">
+              </ion-icon>
+
+            </div>
+
+            <div class="card-label">
+              Teléfono
+            </div>
+
+            <a
+              href="tel:+34722827787"
+              class="card-value"
+            >
+
+              +34 722 82 77 87
+
+            </a>
+
+          </ion-card>
+
+          <!-- EMAIL -->
+          <ion-card class="contact-card">
+
+            <div class="icon-box mail">
+
+              <ion-icon
+                name="mail-outline">
+              </ion-icon>
+
+            </div>
+
+            <div class="card-label">
+              Email
+            </div>
+
+            <a
+              href="mailto:admin@basylic.com"
+              class="card-value"
+            >
+
+              admin@basylic.com
+
+            </a>
+
+          </ion-card>
+
+          <!-- UBICACION -->
+          <ion-card
+            class="contact-card map-card"
+            href="https://maps.google.com/?q=Calle+Bou+de+Sant+Pere+10+Barcelona"
+          >
+
+            <div class="icon-box location">
+
+              <ion-icon
+                name="location-outline">
+              </ion-icon>
+
+            </div>
+
+            <div class="card-label">
+              Ubicación
+            </div>
+
+            <div class="card-value">
+
+              Calle Bou de Sant Pere Nº10,
+              Local 1 (08003) Barcelona
+
+            </div>
+
+            <div class="maps-link">
+
+              Abrir en Google Maps
+
+              <ion-icon
+                name="navigate-outline">
+              </ion-icon>
+
+            </div>
+
+          </ion-card>
+
+        </div>
+
+      </div>
+
+      <!-- SERVICIOS -->
+      <div class="contact-section">
+
+        <div class="section-title">
+
+          Servicios destacados
+
+        </div>
+
+        <div class="services-grid">
+
+          <ion-card class="service-card">
+
+            <ion-icon
+              name="restaurant-outline">
+            </ion-icon>
+
+            <h3>
+
+              Chef Privado
+
+            </h3>
+
+            <p>
+
+              Experiencias gastronómicas
+              exclusivas en tu hogar.
+
+            </p>
+
+          </ion-card>
+
+          <ion-card class="service-card">
+
+            <ion-icon
+              name="people-outline">
+            </ion-icon>
+
+            <h3>
+
+              Team Building
+
+            </h3>
+
+            <p>
+
+              Actividades culinarias
+              para empresas y grupos.
+
+            </p>
+
+          </ion-card>
+
+          <ion-card class="service-card">
+
+            <ion-icon
+              name="wine-outline">
+            </ion-icon>
+
+            <h3>
+
+              Catering Premium
+
+            </h3>
+
+            <p>
+
+              Eventos privados con
+              presentación profesional.
+
+            </p>
+
+          </ion-card>
+
+          <ion-card class="service-card">
+
+            <ion-icon
+              name="book-outline">
+            </ion-icon>
+
+            <h3>
+
+              Talleres de Cocina
+
+            </h3>
+
+            <p>
+
+              Aprende cocina moderna
+              junto a chefs expertos.
+
+            </p>
+
+          </ion-card>
+
+        </div>
+
+      </div>
+
+      <!-- HORARIOS -->
+      <div class="contact-section">
+
+        <div class="section-title">
+
+          Horarios
+
+        </div>
+
+        <ion-card class="schedule-card">
+
+          <div class="schedule-row">
+
+            <span>
+              Lun - Vie
+            </span>
+
+            <strong>
+              09:00 - 22:00
+            </strong>
+
+          </div>
+
+          <div class="schedule-row">
+
+            <span>
+              Sab - Dom
+            </span>
+
+            <strong>
+              09:00 - 23:00
+            </strong>
+
+          </div>
+
+          <div class="schedule-row">
+
+            <span>
+              Festivos
+            </span>
+
+            <strong>
+              09:00 - 23:00
+            </strong>
+
+          </div>
+
+        </ion-card>
+
+      </div>
+
+      <!-- TESTIMONIOS -->
+      <div class="contact-section testimonials-section">
+
+        <div class="section-title">
+
+          Lo que opinan nuestros clientes
+
+        </div>
+
+        <div class="reviews-container">
+
+          <ion-card class="review-card">
+
+            <div class="review-stars">
+
+              ★★★★★
+
+            </div>
+
+            <p>
+
+              “Albert hizo del taller una
+              experiencia inolvidable.
+              Súper profesional y cercano.”
+
+            </p>
+
+            <strong>
+
+              Patricia Garcia
+
+            </strong>
+
+          </ion-card>
+
+          <ion-card class="review-card">
+
+            <div class="review-stars">
+
+              ★★★★★
+
+            </div>
+
+            <p>
+
+              “Aprendes, cocinas y disfrutas.
+              Una experiencia espectacular
+              de principio a fin.”
+
+            </p>
+
+            <strong>
+
+              Roger Camacho
+
+            </strong>
+
+          </ion-card>
+
+          <ion-card class="review-card">
+
+            <div class="review-stars">
+
+              ★★★★★
+
+            </div>
+
+            <p>
+
+              “Muy divertido, profesional
+              y perfectamente organizado.
+              Repetiremos seguro.”
+
+            </p>
+
+            <strong>
+
+              Laura Ortiz
+
+            </strong>
+
+          </ion-card>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="contact-footer">
+
+        <div class="footer-logo">
+
+          BASYLIC
+
+        </div>
+
+        <div class="footer-text">
+
+          Catering · Chef Privado ·
+          Cursos de Cocina · Team Building
+
+        </div>
+
+        <div class="footer-copy">
+
+          © BASYLIC · Todos los derechos reservados
+
+        </div>
+
+      </div>
+
+    </ion-content>
+
+  </div>
+
+</ion-tab>
+
+
+
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="home">
+        <ion-icon name="book"></ion-icon>
+        Reservar taller
+      </ion-tab-button>
+      <ion-tab-button tab="radio">
+        <ion-icon name="book"></ion-icon>
+        Contenido
+      </ion-tab-button>
+      <ion-tab-button tab="library">
+        <ion-icon name="people"></ion-icon>
+        Contactar
+      </ion-tab-button>
+
+    </ion-tab-bar>
+  </ion-tabs>
+
+</ion-content>

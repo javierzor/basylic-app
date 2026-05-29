@@ -1,0 +1,7 @@
+{
+  "name": "Basylic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
